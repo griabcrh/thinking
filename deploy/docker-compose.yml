@@ -1,0 +1,80 @@
+# ============================================================
+# 思维锻造 MindForge —— 中间件编排（技术方案 §1 / §20）
+#
+# 注意：M1 后端用「桩 / 内存替身」零外部依赖即可启动（见 mf-bootstrap）。
+# 本 compose 是「切换到真实组件」时的基础设施骨架：MySQL / Redis / RocketMQ / Nacos。
+# 默认仅起 mysql + redis（核心）；rocketmq / nacos 放在 `full` profile，按需启用。
+#
+# 启动核心：   docker compose -f deploy/docker-compose.yml up -d mysql redis
+# 启动全部：   docker compose -f deploy/docker-compose.yml --profile full up -d
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mf-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: mindforge
+      MYSQL_DATABASE: mindforge
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mf-mysql-data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pmindforge"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: mf-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - mf-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---- 以下为可选（profile=full）：消息队列与配置中心 ----
+  nacos:
+    image: nacos/nacos-server:v2.3.0
+    container_name: mf-nacos
+    profiles: ["full"]
+    environment:
+      MODE: standalone
+      PREFER_HOST_MODE: hostname
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.1.4
+    container_name: mf-rmq-namesrv
+    profiles: ["full"]
+    command: sh mqnamesrv
+    ports:
+      - "9876:9876"
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.1.4
+    container_name: mf-rmq-broker
+    profiles: ["full"]
+    depends_on:
+      - rocketmq-namesrv
+    command: sh mqbroker -n rocketmq-namesrv:9876
+    environment:
+      NAMESRV_ADDR: rocketmq-namesrv:9876
+    ports:
+      - "10911:10911"
+      - "10909:10909"
+
+volumes:
+  mf-mysql-data:
+  mf-redis-data:

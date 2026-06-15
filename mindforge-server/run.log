@@ -1,0 +1,131 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-06-13T16:26:57.187+08:00  INFO 24436 --- [mindforge-server] [           main] com.mindforge.MindForgeApplication       : Starting MindForgeApplication using Java 17.0.0.1 with PID 24436 (D:\self\thinking\mindforge-server\mf-bootstrap\target\mindforge-server.jar started by chengrh in D:\self\thinking\mindforge-server)
+2026-06-13T16:26:57.203+08:00  INFO 24436 --- [mindforge-server] [           main] com.mindforge.MindForgeApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-13T16:26:58.017+08:00  INFO 24436 --- [mindforge-server] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-13T16:26:58.017+08:00  INFO 24436 --- [mindforge-server] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-13T16:26:58.057+08:00  INFO 24436 --- [mindforge-server] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 0 Redis repository interfaces.
+2026-06-13T16:26:58.764+08:00  INFO 24436 --- [mindforge-server] [           main] com.zaxxer.hikari.HikariDataSource       : mf-hikari - Starting...
+2026-06-13T16:26:58.990+08:00  INFO 24436 --- [mindforge-server] [           main] com.zaxxer.hikari.pool.HikariPool        : mf-hikari - Added connection com.mysql.cj.jdbc.ConnectionImpl@11787b64
+2026-06-13T16:26:58.990+08:00  INFO 24436 --- [mindforge-server] [           main] com.zaxxer.hikari.HikariDataSource       : mf-hikari - Start completed.
+2026-06-13T16:27:00.206+08:00  INFO 24436 --- [mindforge-server] [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8080
+2026-06-13T16:27:00.217+08:00  INFO 24436 --- [mindforge-server] [           main] com.mindforge.MindForgeApplication       : Started MindForgeApplication in 3.699 seconds (process running for 4.174)
+2026-06-13T16:27:20.783+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=session_start user=u4 session=s1026 props={mode=insight}
+2026-06-13T16:27:38.230+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1027 props={mode=TRAIN, scenario=work_report, scaffold=L3}
+2026-06-13T16:27:38.255+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1027 props={}
+2026-06-13T16:27:38.283+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1027 props={branch=SCRIPT}
+2026-06-13T16:27:38.362+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1027 props={branch=SCRIPT_THEN_AI}
+2026-06-13T16:27:38.646+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:27:38.669+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:27:38.696+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=structure_l3_handoff user=smoke-u1 session=s1027 props={}
+2026-06-13T16:27:38.709+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=structure_user_submitted user=smoke-u1 session=s1027 props={leadConclusionRatio=1.0}
+2026-06-13T16:27:38.735+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=reverse_start user=smoke-u1 session=s1027 props={}
+2026-06-13T16:27:38.949+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=scaffold_adjust user=smoke-u1 session=s1027 props={qualified=true, struggle=false, level=L3, changed=false}
+2026-06-13T16:27:38.949+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1027 props={reverseSkipped=false, firescue=false}
+2026-06-13T16:27:38.976+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1028 props={mode=role_view, persona=pm}
+2026-06-13T16:27:38.989+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=role_guess user=smoke-u1 session=s1028 props={guessCount=3, persona=pm}
+2026-06-13T16:27:39.002+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=role_reveal user=smoke-u1 session=s1028 props={persona=pm, guessed=true, hitRatio=0.4}
+2026-06-13T16:27:39.016+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1029 props={mode=ppt}
+2026-06-13T16:27:39.029+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=ppt_generated user=smoke-u1 session=s1029 props={outlineId=p13, leadConclusionRatio=1.0}
+2026-06-13T16:27:39.056+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1030 props={mode=FIRESCUE, scenario=work_report, scaffold=L3}
+2026-06-13T16:27:39.056+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1030 props={}
+2026-06-13T16:27:39.082+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=structure_generated user=smoke-u1 session=s1030 props={level=L3, leadConclusionRatio=1.0}
+2026-06-13T16:27:39.096+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=micro_questions user=smoke-u1 session=s1030 props={count=3}
+2026-06-13T16:27:39.109+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=micro_train_submit user=smoke-u1 session=s1030 props={total=60, passed=true}
+2026-06-13T16:27:39.122+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1030 props={reverseSkipped=true, firescue=true}
+2026-06-13T16:27:39.135+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1031 props={mode=insight}
+2026-06-13T16:27:39.216+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1032 props={mode=TRAIN, scenario=defense, scaffold=L3}
+2026-06-13T16:27:39.228+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1032 props={}
+2026-06-13T16:27:39.229+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1032 props={branch=AI}
+2026-06-13T16:27:39.269+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ws-1 lastSeq=-1
+2026-06-13T16:27:58.104+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1033 props={mode=TRAIN, scenario=work_report, scaffold=L3}
+2026-06-13T16:27:58.115+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1033 props={}
+2026-06-13T16:27:58.129+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1033 props={branch=SCRIPT}
+2026-06-13T16:27:58.169+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1033 props={branch=SCRIPT_THEN_AI}
+2026-06-13T16:27:58.182+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:27:58.195+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:27:58.209+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=structure_l3_handoff user=smoke-u1 session=s1033 props={}
+2026-06-13T16:27:58.222+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=structure_user_submitted user=smoke-u1 session=s1033 props={leadConclusionRatio=1.0}
+2026-06-13T16:27:58.222+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=reverse_start user=smoke-u1 session=s1033 props={}
+2026-06-13T16:27:58.382+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=scaffold_adjust user=smoke-u1 session=s1033 props={qualified=true, struggle=false, level=L3, changed=false}
+2026-06-13T16:27:58.395+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1033 props={reverseSkipped=false, firescue=false}
+2026-06-13T16:27:58.409+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1034 props={mode=role_view, persona=pm}
+2026-06-13T16:27:58.409+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=role_guess user=smoke-u1 session=s1034 props={guessCount=3, persona=pm}
+2026-06-13T16:27:58.422+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=role_reveal user=smoke-u1 session=s1034 props={persona=pm, guessed=true, hitRatio=0.4}
+2026-06-13T16:27:58.435+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1035 props={mode=ppt}
+2026-06-13T16:27:58.435+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=ppt_generated user=smoke-u1 session=s1035 props={outlineId=p14, leadConclusionRatio=1.0}
+2026-06-13T16:27:58.462+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1036 props={mode=FIRESCUE, scenario=work_report, scaffold=L3}
+2026-06-13T16:27:58.476+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1036 props={}
+2026-06-13T16:27:58.489+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=structure_generated user=smoke-u1 session=s1036 props={level=L3, leadConclusionRatio=1.0}
+2026-06-13T16:27:58.504+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=micro_questions user=smoke-u1 session=s1036 props={count=3}
+2026-06-13T16:27:58.515+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=micro_train_submit user=smoke-u1 session=s1036 props={total=60, passed=true}
+2026-06-13T16:27:58.529+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1036 props={reverseSkipped=true, firescue=true}
+2026-06-13T16:27:58.529+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1037 props={mode=insight}
+2026-06-13T16:27:58.595+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1038 props={mode=TRAIN, scenario=defense, scaffold=L3}
+2026-06-13T16:27:58.609+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1038 props={}
+2026-06-13T16:27:58.609+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-5] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1038 props={branch=AI}
+2026-06-13T16:27:58.635+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-6] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ws-1 lastSeq=-1
+2026-06-13T16:28:09.986+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1039 props={mode=TRAIN, scenario=work_report, scaffold=L3}
+2026-06-13T16:28:09.999+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1039 props={}
+2026-06-13T16:28:10.026+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1039 props={branch=SCRIPT}
+2026-06-13T16:28:10.079+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1039 props={branch=SCRIPT_THEN_AI}
+2026-06-13T16:28:10.079+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:28:10.092+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:28:10.106+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=structure_l3_handoff user=smoke-u1 session=s1039 props={}
+2026-06-13T16:28:10.133+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=structure_user_submitted user=smoke-u1 session=s1039 props={leadConclusionRatio=1.0}
+2026-06-13T16:28:10.133+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=reverse_start user=smoke-u1 session=s1039 props={}
+2026-06-13T16:28:10.359+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=scaffold_adjust user=smoke-u1 session=s1039 props={qualified=true, struggle=false, level=L3, changed=false}
+2026-06-13T16:28:10.373+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1039 props={reverseSkipped=false, firescue=false}
+2026-06-13T16:28:10.373+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1040 props={mode=role_view, persona=pm}
+2026-06-13T16:28:10.386+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=role_guess user=smoke-u1 session=s1040 props={guessCount=3, persona=pm}
+2026-06-13T16:28:10.399+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=role_reveal user=smoke-u1 session=s1040 props={persona=pm, guessed=true, hitRatio=0.4}
+2026-06-13T16:28:10.406+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1041 props={mode=ppt}
+2026-06-13T16:28:10.413+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=ppt_generated user=smoke-u1 session=s1041 props={outlineId=p15, leadConclusionRatio=1.0}
+2026-06-13T16:28:10.426+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1042 props={mode=FIRESCUE, scenario=work_report, scaffold=L3}
+2026-06-13T16:28:10.453+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1042 props={}
+2026-06-13T16:28:10.479+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=structure_generated user=smoke-u1 session=s1042 props={level=L3, leadConclusionRatio=1.0}
+2026-06-13T16:28:10.506+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=micro_questions user=smoke-u1 session=s1042 props={count=3}
+2026-06-13T16:28:10.533+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=micro_train_submit user=smoke-u1 session=s1042 props={total=60, passed=true}
+2026-06-13T16:28:10.546+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1042 props={reverseSkipped=true, firescue=true}
+2026-06-13T16:28:10.546+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1043 props={mode=insight}
+2026-06-13T16:28:10.613+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1044 props={mode=TRAIN, scenario=defense, scaffold=L3}
+2026-06-13T16:28:10.626+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1044 props={}
+2026-06-13T16:28:10.626+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-1] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1044 props={branch=AI}
+2026-06-13T16:28:10.653+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-2] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ws-1 lastSeq=-1
+2026-06-13T16:29:42.256+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1045 props={mode=TRAIN, scenario=work_report, scaffold=L3}
+2026-06-13T16:29:42.270+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1045 props={}
+2026-06-13T16:29:42.296+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1045 props={branch=SCRIPT}
+2026-06-13T16:29:42.336+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1045 props={branch=SCRIPT_THEN_AI}
+2026-06-13T16:29:42.496+08:00  INFO 24436 --- [mindforge-server] [     parallel-3] com.mindforge.stats.EventRecorder        : [event] type=probe_ai_turn user=smoke-u1 session=s1045 props={round=1, total=70, delta=-10}
+2026-06-13T16:29:42.510+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] c.m.common.stream.IdempotencyStore       : 幂等键命中，回放 Redis 缓冲: key=idem-ai-1 lastSeq=-1
+2026-06-13T16:29:42.523+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=structure_l3_handoff user=smoke-u1 session=s1045 props={}
+2026-06-13T16:29:42.537+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=structure_user_submitted user=smoke-u1 session=s1045 props={leadConclusionRatio=1.0}
+2026-06-13T16:29:42.550+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=reverse_start user=smoke-u1 session=s1045 props={}
+2026-06-13T16:29:42.737+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=scaffold_adjust user=smoke-u1 session=s1045 props={qualified=true, struggle=false, level=L3, changed=false}
+2026-06-13T16:29:42.750+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1045 props={reverseSkipped=false, firescue=false}
+2026-06-13T16:29:42.763+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1046 props={mode=role_view, persona=pm}
+2026-06-13T16:29:42.776+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=role_guess user=smoke-u1 session=s1046 props={guessCount=3, persona=pm}
+2026-06-13T16:29:42.790+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=role_reveal user=smoke-u1 session=s1046 props={persona=pm, guessed=true, hitRatio=0.4}
+2026-06-13T16:29:42.803+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1047 props={mode=ppt}
+2026-06-13T16:29:42.803+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=ppt_generated user=smoke-u1 session=s1047 props={outlineId=p16, leadConclusionRatio=1.0}
+2026-06-13T16:29:42.816+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1048 props={mode=FIRESCUE, scenario=work_report, scaffold=L3}
+2026-06-13T16:29:42.843+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1048 props={}
+2026-06-13T16:29:42.843+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=structure_generated user=smoke-u1 session=s1048 props={level=L3, leadConclusionRatio=1.0}
+2026-06-13T16:29:42.856+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=micro_questions user=smoke-u1 session=s1048 props={count=3}
+2026-06-13T16:29:42.870+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=micro_train_submit user=smoke-u1 session=s1048 props={total=60, passed=true}
+2026-06-13T16:29:42.883+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=session_end user=smoke-u1 session=s1048 props={reverseSkipped=true, firescue=true}
+2026-06-13T16:29:42.903+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1049 props={mode=insight}
+2026-06-13T16:29:42.910+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=insight_start user=smoke-u1 session=s1049 props={}
+2026-06-13T16:29:43.230+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=insight_start user=smoke-u1 session=s1049 props={}
+2026-06-13T16:29:43.430+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=insight_start user=smoke-u1 session=s1049 props={}
+2026-06-13T16:29:43.643+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=session_start user=smoke-u1 session=s1050 props={mode=TRAIN, scenario=defense, scaffold=L3}
+2026-06-13T16:29:43.657+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-4] com.mindforge.stats.EventRecorder        : [event] type=dump_saved user=smoke-u1 session=s1050 props={}
+2026-06-13T16:29:43.657+08:00  INFO 24436 --- [mindforge-server] [ctor-http-nio-3] com.mindforge.stats.EventRecorder        : [event] type=probe_branch user=smoke-u1 session=s1050 props={branch=AI}
+2026-06-13T16:29:43.777+08:00  INFO 24436 --- [mindforge-server] [     parallel-1] com.mindforge.stats.EventRecorder        : [event] type=probe_ai_turn user=smoke-u1 session=s1050 props={round=1, total=20, delta=20}

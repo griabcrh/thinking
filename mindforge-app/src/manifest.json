@@ -1,0 +1,20 @@
+{
+  "name": "思维锻造",
+  "appid": "",
+  "description": "把混乱的想法锻造成可表达的结构",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "h5": {
+    "title": "思维锻造 MindForge",
+    "router": { "mode": "hash" },
+    "devServer": { "port": 5173 }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false, "minified": true },
+    "usingComponents": true,
+    "__usePrivacyCheck__": true
+  },
+  "vueVersion": "3"
+}

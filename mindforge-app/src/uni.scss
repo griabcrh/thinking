@@ -1,0 +1,48 @@
+/* 全局主题（PRD §6）：深色 + 紫罗兰强调，卡片式，留白克制。
+   说明：旧变量名全部保留（其它页面引用），仅丰富取值并新增 token。 */
+
+/* —— 背景层次 —— */
+$mf-bg: #0b0813;          /* 应用最底色 */
+$mf-bg-2: #100c20;        /* 列内容底色 */
+$mf-surface: #181230;     /* 卡片面 */
+$mf-surface-2: #221a40;   /* 卡片内嵌 / 次级面 */
+$mf-surface-3: #2b2150;   /* 高亮面 / hover */
+
+/* —— 强调色 —— */
+$mf-violet: #a78bfa;
+$mf-violet-deep: #7c5cf0;
+$mf-violet-soft: #c4b5fd;
+
+/* —— 文本 —— */
+$mf-text: #ece9f8;
+$mf-text-dim: #9b93c4;
+$mf-text-faint: #6f6890;
+
+/* —— 描边 —— */
+$mf-border: #2e2750;
+$mf-border-soft: #221c3e;
+
+/* —— 语义色 —— */
+$mf-success: #34d399;
+$mf-warn: #fbbf24;
+$mf-danger: #fb7185;
+$mf-info: #60a5fa;
+
+/* —— 圆角 —— */
+$mf-radius-sm: 12rpx;
+$mf-radius: 20rpx;
+$mf-radius-lg: 28rpx;
+
+/* —— 阴影 —— */
+$mf-shadow: 0 8rpx 28rpx rgba(5, 3, 12, 0.45);
+$mf-shadow-glow: 0 12rpx 40rpx rgba(124, 92, 240, 0.28);
+
+/* —— 渐变 —— */
+$mf-grad-violet: linear-gradient(135deg, #7c5cf0 0%, #a78bfa 100%);
+$mf-grad-hero: linear-gradient(135deg, #2a1d56 0%, #1a1230 60%, #181230 100%);
+$mf-grad-surface: linear-gradient(160deg, #1d1638 0%, #161029 100%);
+
+/* 档位色 */
+$tier-surface: #9b93c4;
+$tier-onway: #fbbf24;
+$tier-through: #34d399;

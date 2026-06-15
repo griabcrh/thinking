@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.mindforge</groupId>
+        <artifactId>mindforge-server</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>mf-auth</artifactId>
+    <name>mf-auth</name>
+    <description>认证授权：微信登录、JWT 签发/校验、三方绑定。本地 HS256 真 JWT</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-user</artifactId>
+        </dependency>
+
+        <!-- 真实 JWT（本地 HS256 签发+校验，不依赖外部）。Spring Boot BOM 不管理 jjwt，
+             显式钉 0.12.6（D:\maven 已缓存）。impl/jackson 仅运行期需要。 -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+</project>

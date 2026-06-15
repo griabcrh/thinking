@@ -1,0 +1,31 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "思维锻造" } },
+    { "path": "pages/training/training", "style": { "navigationBarTitleText": "场景训练" } },
+    { "path": "pages/role-view/role-view", "style": { "navigationBarTitleText": "角色视角" } },
+    { "path": "pages/ppt/ppt", "style": { "navigationBarTitleText": "PPT 输出" } },
+    { "path": "pages/growth/growth", "style": { "navigationBarTitleText": "成长系统" } },
+    { "path": "pages/assessment/assessment", "style": { "navigationBarTitleText": "基线测/复测" } },
+    { "path": "pages/archive/archive", "style": { "navigationBarTitleText": "归档详情" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "思维锻造",
+    "navigationBarBackgroundColor": "#1a1430",
+    "backgroundColor": "#0e0b1a"
+  },
+  "tabBar": {
+    "color": "#9b93c4",
+    "selectedColor": "#a78bfa",
+    "backgroundColor": "#1a1430",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/training/training", "text": "训练" },
+      { "pagePath": "pages/role-view/role-view", "text": "角色" },
+      { "pagePath": "pages/ppt/ppt", "text": "PPT" },
+      { "pagePath": "pages/growth/growth", "text": "成长" }
+    ]
+  }
+}

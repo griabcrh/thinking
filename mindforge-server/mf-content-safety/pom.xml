@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.mindforge</groupId>
+        <artifactId>mindforge-server</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>mf-content-safety</artifactId>
+    <name>mf-content-safety</name>
+    <description>内容审核接入（双向）。M1 为关键词桩；生产接 msgSecCheck/mediaCheckAsync（§21.1）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-common</artifactId>
+        </dependency>
+    </dependencies>
+</project>

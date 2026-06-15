@@ -1,0 +1,117 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mindforge-server
+  webflux:
+    base-path: /
+
+  # ============================================================
+  # 真实 MySQL 数据源（本地库 10.128.42.29:3306）。
+  # createDatabaseIfNotExist 自动建库；启动时按 schema.sql 建表（幂等）。
+  # ============================================================
+  datasource:
+    url: jdbc:mysql://localhost:3306/mindforge?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: mf-hikari
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+      max-lifetime: 1700000
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+
+  # ============================================================
+  # 真实 Redis（本地 127.0.0.1:6379）。承载流式幂等回放缓冲（SETNX 首占 + list 缓冲 + TTL）。
+  # Lettuce 懒连接：Redis 不可达不影响启动，首次幂等流操作时才连。
+  # ============================================================
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: Test123456
+      database: 0
+      timeout: 3000ms
+
+# 日志
+logging:
+  level:
+    com.mindforge: INFO
+
+# ============================================================
+# §5 全局配置参数表（M1 默认值）。生产对应 Nacos 热更。
+# llm.provider=stub 启用桩 LLM（零外部依赖可启动）。
+# ============================================================
+mindforge:
+  auth:
+    jwt:
+      secret: mindforge-local-dev-hs256-secret-please-change-0123456789  # ≥32 字节
+      ttl-seconds: 604800  # 7 天
+  llm:
+    provider: stub
+  quota:
+    probe-daily: 30
+    probe-per-point: 5
+    insight-daily: 3
+    ppt-daily: 10
+    token-user-daily: 200000
+  probe:
+    hint-delta-threshold: 3
+    hint-trigger-rounds: 2
+    script-step-retry-max: 5
+    temperature: 0.7
+    script-m1:
+      - FIRST_PRINCIPLE
+      - ROOT_ARROW
+      - REDUCE_CORE
+      - DIALECTIC
+  scoring:
+    pass-min-dim: 2
+    consistency-repeat: 5
+    consistency-std-max: 6
+    consistency-tier-agree: 0.80
+    validity-rho-min: 0.7
+    calibration-min-samples: 50
+    temperature: 0.2
+  scaffold:
+    upgrade-consecutive: 3
+    upgrade-independence: 0.60
+    upgrade-lead-conclusion: 0.70
+    downgrade-hint-per-session: 3
+    downgrade-consecutive: 2
+    upgrade-user-produced-only: true
+    indep-weights:
+      probe: 0.5
+      structure: 0.4
+      roleview: 0.1
+  retest:
+    trigger-weeks: 4
+    trigger-sessions: 8
+  holdout:
+    ratio: 0.10
+  transfer:
+    recall-days-min: 3
+    recall-days-max: 7
+    reward-points: 50
+  microtrain:
+    dims:
+      - D1
+      - D2
+    pass-min-dim: 2
+  penetration:
+    norm-script-cap: 100
+    norm-ai-round-weight: 0.3
+    merge-weights:
+      script: 0.5
+      ai: 0.5
+  stream:
+    idempotency-ttl: 600
+  context:
+    compress-max-turns: 12

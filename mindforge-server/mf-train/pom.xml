@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.mindforge</groupId>
+        <artifactId>mindforge-server</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>mf-train</artifactId>
+    <name>mf-train</name>
+    <description>核心：会话 5 步状态机编排、③ 双分支调度、救火/训练模式</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-scoring</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-probe-script</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-scaffold</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-scenario</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-llm</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-content-safety</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-stats</artifactId>
+        </dependency>
+        <!-- 会话归档闭环：写 mf_growth_record + 穿透度归一（§6.0 REVERSE 完成→写成长记录） -->
+        <dependency>
+            <groupId>com.mindforge</groupId>
+            <artifactId>mf-growth</artifactId>
+        </dependency>
+    </dependencies>
+</project>

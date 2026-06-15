@@ -1,0 +1,3 @@
+启动命令：redis-server.exe --port 6379 --requirepass Test123456 --bind 127.0.0.1
+
+连接：redis-cli.exe -h 127.0.0.1 -p 6379 -a Test123456

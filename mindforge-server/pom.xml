@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================================
+         思维锻造 MindForge 后端：模块化单体（可演进为微服务）
+         技术方案 §1 / §3。注意：方案目标 JDK 21，本地仅装 JDK 17，
+         故 java.version 暂设 17（WebFlux/Reactor 在 17 上完全可用），
+         生产可平滑切换到 21。外部依赖（MySQL/Redis/RocketMQ/Nacos/LLM）
+         M1 阶段一律用「桩 / 内存替身」，保证零外部依赖本地可启动可测。
+
+         注：未用 spring-boot-starter-parent 作父 POM（本地 .m2 未缓存其 3.2.5 pom），
+         改为 import spring-boot-dependencies:3.2.5 BOM 做版本管理，效果等价、离线可构建。
+         ============================================================ -->
+    <groupId>com.mindforge</groupId>
+    <artifactId>mindforge-server</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>mindforge-server</name>
+    <description>思维锻造 MindForge 后端（模块化单体）</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <mindforge.version>0.1.0-SNAPSHOT</mindforge.version>
+        <spring-boot.version>3.2.5</spring-boot.version>
+    </properties>
+
+    <!-- §3 后端模块划分 -->
+    <modules>
+        <module>mf-common</module>
+        <module>mf-llm</module>
+        <module>mf-scoring</module>
+        <module>mf-scenario</module>
+        <module>mf-probe-script</module>
+        <module>mf-scaffold</module>
+        <module>mf-train</module>
+        <module>mf-role-view</module>
+        <module>mf-ppt</module>
+        <module>mf-growth</module>
+        <module>mf-insight</module>
+        <module>mf-content-safety</module>
+        <module>mf-stats</module>
+        <module>mf-auth</module>
+        <module>mf-user</module>
+        <module>mf-admin</module>
+        <module>mf-gateway</module>
+        <module>mf-bootstrap</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Boot BOM（替代 starter-parent，做版本管理） -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- 覆盖 BOM 的 lombok 1.18.32（本地未缓存）为已缓存的 1.18.30 -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.30</version>
+            </dependency>
+
+            <!-- 内部模块统一版本 -->
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-common</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-llm</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-scoring</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-scenario</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-probe-script</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-scaffold</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-train</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-role-view</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-ppt</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-growth</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-insight</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-content-safety</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-stats</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-auth</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-user</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-admin</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mindforge</groupId>
+                <artifactId>mf-gateway</artifactId>
+                <version>${mindforge.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- 所有模块通用：lombok（编译期）。
+             注：测试 starter（spring-boot-starter-test / reactor-test）本地 .m2 未缓存，
+             离线环境下先不引入；联网后可在各模块按需添加 test 依赖。 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                    <!-- Spring 解析 @PathVariable/@RequestHeader 参数名需此标志（starter-parent 默认带，本 POM 手动补） -->
+                    <parameters>true</parameters>
+                </configuration>
+            </plugin>
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                    <configuration>
+                        <excludes>
+                            <exclude>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </exclude>
+                        </excludes>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
